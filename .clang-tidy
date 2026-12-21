@@ -1,0 +1,35 @@
+# Checks the project is kept clean against: make lint.
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  cert-*,
+  -cert-err58-cpp,
+  -cert-env33-c,
+  clang-analyzer-*,
+  performance-*,
+  -performance-enum-size,
+  readability-braces-around-statements,
+  readability-identifier-naming
+HeaderFilterRegex: '.*/(internal|pkg)/.*'
+CheckOptions:
+  - { key: readability-identifier-naming.ClassCase,             value: CamelCase }
+  - { key: readability-identifier-naming.StructCase,            value: CamelCase }
+  - { key: readability-identifier-naming.EnumCase,              value: CamelCase }
+  - { key: readability-identifier-naming.EnumConstantCase,      value: CamelCase }
+  - { key: readability-identifier-naming.FunctionCase,          value: camelBack }
+  - { key: readability-identifier-naming.MethodCase,            value: camelBack }
+  - { key: readability-identifier-naming.VariableCase,          value: camelBack }
+  - { key: readability-identifier-naming.ParameterCase,         value: camelBack }
+  - { key: readability-identifier-naming.PrivateMemberCase,     value: camelBack }
+  - { key: readability-identifier-naming.PrivateMemberSuffix,   value: _ }
+  - { key: readability-identifier-naming.ProtectedMemberCase,   value: camelBack }
+  - { key: readability-identifier-naming.ProtectedMemberSuffix, value: _ }
+  - { key: readability-identifier-naming.PublicMemberCase,      value: camelBack }
+  - { key: readability-identifier-naming.ConstexprVariableCase, value: CamelCase }
+  - { key: readability-identifier-naming.ConstexprVariablePrefix, value: k }
+  - { key: readability-identifier-naming.NamespaceCase,         value: lower_case }
+  # Unscoped enum constants keep the k prefix (SlotState::kFree).
+  - { key: readability-identifier-naming.EnumConstantIgnoredRegexp, value: '^k[A-Z][A-Za-z0-9]*$' }
+  # Members used in system calls are reported as variables: accept the suffix.
+  - { key: readability-identifier-naming.VariableIgnoredRegexp,     value: '^[a-z][A-Za-z0-9]*_$' }

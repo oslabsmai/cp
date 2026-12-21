@@ -1,0 +1,62 @@
+# Style: LLVM base, 4-space indent, blank lines between definitions.
+BasedOnStyle: LLVM
+Language: Cpp
+Standard: c++20
+
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 8
+AccessModifierOffset: -4
+ColumnLimit: 100
+IndentCaseLabels: true
+NamespaceIndentation: None
+FixNamespaceComments: false
+
+SeparateDefinitionBlocks: Always
+EmptyLineBeforeAccessModifier: LogicalBlock
+EmptyLineAfterAccessModifier: Never
+KeepEmptyLines:
+  AtStartOfBlock: false
+  AtStartOfFile: false
+MaxEmptyLinesToKeep: 1
+InsertNewlineAtEOF: true
+
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortLambdasOnASingleLine: Inline
+InsertBraces: true
+BreakBeforeBraces: Attach
+
+BinPackArguments: false
+BinPackParameters: OnePerLine
+AllowAllArgumentsOnNextLine: true
+AllowAllParametersOfDeclarationOnNextLine: true
+AlignAfterOpenBracket: Align
+BreakConstructorInitializers: BeforeColon
+PackConstructorInitializers: CurrentLine
+
+PointerAlignment: Right
+ReferenceAlignment: Right
+SpaceBeforeCpp11BracedList: false
+AlignTrailingComments:
+  Kind: Always
+  OverEmptyLines: 0
+
+SortIncludes: CaseSensitive
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex: '^"(models|service|adapters|controller|application|pkg|tests)/'
+    Priority: 2
+  - Regex: '^<gtest/|^<gmock/'
+    Priority: 3
+  - Regex: '^<.*>'
+    Priority: 4
+  - Regex: '.*'
+    Priority: 2
+
+BreakAfterReturnType: Automatic
+PenaltyReturnTypeOnItsOwnLine: 1000
