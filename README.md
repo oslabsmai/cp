@@ -17,6 +17,8 @@ make server     # терминал 1
 make client     # терминал 2, 3, ... (логин спросит при входе)
 make demo       # сценарий example/demo.sh
 make bench      # замеры example/bench.sh
+make strace     # трассировка системных вызовов (Linux)
+make strace-docker  # то же в контейнере, для macOS
 ```
 
 Сервер: `build/server [-p файл_mmap] [-s файл_бд] [-i пауза_мкс]`,
